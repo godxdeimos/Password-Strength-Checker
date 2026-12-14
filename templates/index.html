@@ -11,7 +11,7 @@
     <div class="hero-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 27 7v9c0 6-4 10-11 13C9 26 5 22 5 16V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <p class="mini-label">PRIVACY BY DESIGN</p>
     <h2>Your password stays yours.</h2>
-    <p>Analysis runs in this browser. Only an optional strength category is sent to record anonymous aggregate history.</p>
+    <p>Analysis runs in this browser. When you click Analyze, only the strength category is sent to record anonymous aggregate history.</p>
   </aside>
 </section>
 <div class="section-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Security analyzer</h2></div><span class="subtle-tag"><span class="status-dot"></span> Browser-side engine</span></div>
@@ -21,7 +21,7 @@
     <label for="password">Sample password</label>
     <div class="input-row"><input id="password" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Enter a sample password" aria-describedby="password-note"><button id="toggle" type="button" aria-pressed="false">Show</button></div>
     <p id="password-note" class="field-note">Use examples, not real account credentials. Up to 128 Unicode characters.</p>
-    <div class="actions"><button class="primary" id="analyze" type="button">Analyze password <span aria-hidden="true">↗</span></button><button id="generate" type="button">Generate</button><button class="quiet" id="clear" type="button">Clear</button></div>
+    <div class="actions"><button class="primary" id="analyze" type="button">Analyze &amp; save <span aria-hidden="true">↗</span></button><button id="generate" type="button">Generate</button><button class="quiet" id="clear" type="button">Clear</button></div>
     <div class="result-box">
       <div class="result-caption"><span class="mini-label">STRENGTH ASSESSMENT</span><span id="score">0 / 100</span></div>
       <div class="score"><strong id="strength">—</strong><span class="muted">Educational score</span></div>
@@ -29,7 +29,7 @@
       <div class="meter-legend"><span>Weak</span><span>Medium</span><span>Strong</span></div>
       <p id="status" role="status">Loading blocklist…</p>
     </div>
-    <div class="record-row"><div><strong>Anonymous history</strong><p class="muted">Optional. Only the category is recorded.</p></div><button id="save" type="button" disabled>Record result</button></div>
+    <div class="record-row"><div><strong>Automatic anonymous history</strong><p class="muted">Analyze saves only the strength category. Typing and generating do not save.</p></div><a class="history-link" href="{{ url_for('history') }}">View history ↗</a></div>
     <p id="save-status" role="status"></p>
   </section>
   <section class="panel insights-panel" aria-labelledby="insights-title">

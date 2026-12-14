@@ -4,5 +4,5 @@
 <section class="page-intro"><p class="eyebrow">SECURITY / ANONYMOUS METRICS</p><h1>Analysis <span>history.</span></h1><p>Review the shared aggregate strength categories recorded by users. No passwords, individual events or hashes are stored.</p></section>
 <section class="panel"><div class="section-heading"><h2>Recorded results</h2><span class="subtle-tag">{{ counts.values()|sum }} total</span></div>
 <div class="metrics">{% for label in ["Weak","Medium","Strong"] %}<article class="metric-card" data-category="{{ label }}"><p>{{ label }}</p><strong>{{ counts.get(label,0) }}</strong><span>Recorded results</span></article>{% endfor %}</div></section>
-<div class="notice"><strong>Privacy note</strong><p>Counts update only when a user chooses to record a result. This is not individual browsing history or verified population statistics.</p></div>
+<div class="notice"><strong>Privacy note</strong><p>Counts update after each successful Analyze &amp; save action. Live typing and generating passwords do not create records. This is not individual browsing history or verified population statistics.</p></div>
 {% endblock %}
