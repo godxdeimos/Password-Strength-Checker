@@ -1,1 +1,50 @@
-{% extends "base.html" %}{% block content %}<section class="hero"><p class="eyebrow">SECURITY / PASSWORD INTELLIGENCE</p><h1>How strong is your password?</h1><p>Understand predictable patterns and ways to improve. Analysis stays inside your browser.</p></section><div class="layout"><section class="panel"><h2>Password analyzer</h2><p class="muted">Use a sample password, not a real credential.</p><label for="password">Password</label><div class="input-row"><input id="password" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Enter a sample password"><button id="toggle" type="button" aria-pressed="false">Show</button></div><div class="actions"><button class="primary" id="analyze" type="button">Analyze</button><button id="generate" type="button">Generate</button><button id="clear" type="button">Clear</button></div><p id="status" role="status">Loading blocklist…</p><div class="score"><strong id="strength">—</strong><span id="score">0 / 100</span></div><progress id="meter" value="0" max="100" aria-label="Educational strength score"></progress><p class="muted">Educational score, not a security guarantee.</p><button id="save" type="button" disabled>Record anonymous result</button><p id="save-status" role="status"></p></section><section class="panel"><h2>Analysis breakdown</h2><dl id="details"><dt>Length</dt><dd>—</dd><dt>Common password</dt><dd>—</dd><dt>Predictable patterns</dt><dd>—</dd></dl><h2>Recommendations</h2><ul id="suggestions"><li>Enter a sample password to begin.</li></ul></section></div>{% endblock %}{% block scripts %}<script defer src="{{ url_for('static', filename='js/analyzer.js') }}"></script><script defer src="{{ url_for('static', filename='js/script.js') }}"></script>{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="status-dot"></span> PASSWORD INTELLIGENCE / 01</p>
+    <h1>Build better<br class="desktop-break"> <span>passwords.</span></h1>
+    <p>Understand what makes a password predictable. Explore strength, patterns and practical security recommendations — without sending your password to our server.</p>
+    <div class="hero-tags"><span>Client-side analysis</span><span>No password storage</span><span>Live feedback</span></div>
+  </div>
+  <aside class="hero-aside">
+    <div class="hero-icon"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 3 27 7v9c0 6-4 10-11 13C9 26 5 22 5 16V7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11 16 3 3 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <p class="mini-label">PRIVACY BY DESIGN</p>
+    <h2>Your password stays yours.</h2>
+    <p>Analysis runs in this browser. Only an optional strength category is sent to record anonymous aggregate history.</p>
+  </aside>
+</section>
+<div class="section-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Security analyzer</h2></div><span class="subtle-tag"><span class="status-dot"></span> Browser-side engine</span></div>
+<div class="layout">
+  <section class="panel analyzer-panel" aria-labelledby="analyzer-title">
+    <div class="panel-heading"><span class="step-number">01</span><div><h2 id="analyzer-title">Password input</h2><p class="muted">Try a synthetic password or generate one.</p></div></div>
+    <label for="password">Sample password</label>
+    <div class="input-row"><input id="password" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Enter a sample password" aria-describedby="password-note"><button id="toggle" type="button" aria-pressed="false">Show</button></div>
+    <p id="password-note" class="field-note">Use examples, not real account credentials. Up to 128 Unicode characters.</p>
+    <div class="actions"><button class="primary" id="analyze" type="button">Analyze password <span aria-hidden="true">↗</span></button><button id="generate" type="button">Generate</button><button class="quiet" id="clear" type="button">Clear</button></div>
+    <div class="result-box">
+      <div class="result-caption"><span class="mini-label">STRENGTH ASSESSMENT</span><span id="score">0 / 100</span></div>
+      <div class="score"><strong id="strength">—</strong><span class="muted">Educational score</span></div>
+      <progress id="meter" value="0" max="100" aria-label="Educational strength score"></progress>
+      <div class="meter-legend"><span>Weak</span><span>Medium</span><span>Strong</span></div>
+      <p id="status" role="status">Loading blocklist…</p>
+    </div>
+    <div class="record-row"><div><strong>Anonymous history</strong><p class="muted">Optional. Only the category is recorded.</p></div><button id="save" type="button" disabled>Record result</button></div>
+    <p id="save-status" role="status"></p>
+  </section>
+  <section class="panel insights-panel" aria-labelledby="insights-title">
+    <div class="panel-heading"><span class="step-number">02</span><div><h2 id="insights-title">Analysis breakdown</h2><p class="muted">See the signals behind the score.</p></div></div>
+    <dl id="details" class="analysis-grid"><dt>Length</dt><dd>—</dd><dt>Common password</dt><dd>—</dd><dt>Predictable patterns</dt><dd>—</dd><dt>Character types</dt><dd>—</dd></dl>
+    <div class="recommendations"><h3><span class="recommend-icon" aria-hidden="true">✓</span> Recommendations</h3><ul id="suggestions"><li>Enter a sample password to begin.</li></ul></div>
+  </section>
+</div>
+<section class="trust-grid" aria-label="Security principles">
+  <article><span class="trust-number">01 / LENGTH</span><h3>Longer is better</h3><p>Choose unique passphrases or randomly generated passwords.</p></article>
+  <article><span class="trust-number">02 / UNIQUENESS</span><h3>Avoid reuse</h3><p>Use a different password for each account and enable MFA.</p></article>
+  <article><span class="trust-number">03 / CONTEXT</span><h3>Scores are estimates</h3><p>A strength score is a learning aid, not a security guarantee.</p></article>
+</section>
+{% endblock %}
+{% block scripts %}
+<script defer src="{{ url_for('static', filename='js/analyzer.js') }}"></script>
+<script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+{% endblock %}

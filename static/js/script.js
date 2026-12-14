@@ -3,12 +3,15 @@ const $=id=>document.getElementById(id);
 const input=$("password"),save=$("save");
 let blocklist=null,result=null,version=0,saving=false;
 function reset(message="Enter a sample password."){
- result=null;save.disabled=true;$("status").textContent=message;$("strength").textContent="—";delete $("strength").dataset.strength;$("score").textContent="0 / 100";$("meter").value=0;$("details").replaceChildren();$("suggestions").replaceChildren();$("save-status").textContent="";
+ result=null;save.disabled=true;$("status").textContent=message;$("strength").textContent="—";delete $("strength").dataset.strength;$("score").textContent="0 / 100";$("meter").value=0;delete $("meter").dataset.strength;
+ const details=$("details");details.replaceChildren();
+ for(const label of ["Length","Common password","Predictable patterns","Character types"]){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent="—";details.append(dt,dd);}
+ const list=$("suggestions");list.replaceChildren();const empty=document.createElement("li");empty.textContent="Enter a sample password to begin.";list.append(empty);$("save-status").textContent="";
 }
 function evaluate(){
  version++;reset();if(!blocklist){$("status").textContent="Blocklist unavailable or loading. Try reloading.";return;}if(!input.value)return;
  try{result=analyzePassword(input.value,blocklist);}catch(error){$("status").textContent=error.message;return;}
- const r=result;$("status").textContent="Analysis complete · processed locally";$("strength").textContent=r.strength;$("strength").dataset.strength=r.strength;$("score").textContent=r.score+" / 100";$("meter").value=r.score;
+ const r=result;$("details").replaceChildren();$("suggestions").replaceChildren();$("meter").dataset.strength=r.strength;$("status").textContent="Analysis complete · processed locally";$("strength").textContent=r.strength;$("strength").dataset.strength=r.strength;$("score").textContent=r.score+" / 100";$("meter").value=r.score;
  for(const [label,value] of [["Length",r.length+" characters"],["Common password",r.common?"Detected":"Not in educational list"],["Predictable patterns",r.patterns.join(", ")||"None detected"],["Character types",Object.entries(r.types).map(([k,v])=>k+": "+(v?"Yes":"No")).join(" · ")]]){const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=label;dd.textContent=value;$("details").append(dt,dd);}
  for(const suggestion of r.suggestions){const li=document.createElement("li");li.textContent=suggestion;$("suggestions").append(li);}save.disabled=saving;
 }

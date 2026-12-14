@@ -3,7 +3,7 @@
 Privacy-first educational cybersecurity project using Python, Flask, HTML, CSS, JavaScript and SQLite.
 
 ## Features
-Real-time strength meter, Weak/Medium/Strong classifications, 0–100 heuristic score, length and character analysis, common-password blocklist, predictable-pattern detection, recommendations, show/hide and clear controls, and Web Crypto random password generator. Optional anonymous aggregate counts are stored in SQLite.
+Responsive white-and-emerald dashboard with keyboard focus indicators, reduced-motion support and local SVG branding. Real-time strength meter, Weak/Medium/Strong classifications, 0–100 heuristic score, length and character analysis, common-password blocklist, predictable-pattern detection, recommendations, show/hide and clear controls, and Web Crypto random password generator. Optional anonymous aggregate counts are stored in SQLite.
 
 ## Run locally
 Python 3.10+ and a modern browser:
