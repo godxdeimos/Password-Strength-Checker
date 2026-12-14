@@ -21,3 +21,16 @@ jobs:
       - run: node --test tests/test_analyzer.cjs tests/test_history_ui.cjs
       - run: python -m pip install pip-audit
       - run: pip-audit -r requirements.txt
+
+  browser:
+    name: Local browser and privacy checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - run: python -m pip install -r requirements.txt playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m tests.browser_e2e

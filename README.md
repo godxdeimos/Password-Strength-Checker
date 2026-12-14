@@ -26,7 +26,7 @@ Analysis runs entirely in the browser. Flask serves pages and the educational bl
 python -m unittest discover -s tests -v
 node --test tests/test_analyzer.cjs tests/test_history_ui.cjs
 ```
-CI runs Python and JavaScript tests, including history interaction tests, and a dependency audit. There is no deployment target configured.
+CI runs Python and JavaScript tests, including history interaction tests, a dependency audit and real Chromium browser smoke tests against a temporary local Flask server. Browser tests check navigation, responsive layout, privacy and history persistence. There is no deployment target configured.
 
 ## Limitations
 Small educational blocklist; no live breach check or zxcvbn integration; heuristic only; Python and JavaScript may differ on unusual Unicode mappings. Personal information cannot reliably be detected without collecting it. History is shared aggregate counts, not individual activity. Screenshots and demonstration video must be captured from the running application.
